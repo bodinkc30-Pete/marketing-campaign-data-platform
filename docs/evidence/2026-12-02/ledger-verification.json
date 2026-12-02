@@ -1,0 +1,73 @@
+{
+  "mode": "SYNTHETIC_LEDGER",
+  "rollback_snapshot": [
+    1,
+    1001
+  ],
+  "failed_run": "10c717f0-7507-41ab-94db-fc4b730b3969",
+  "recovery_run": "163874ca-b6c1-46d0-a708-48fc42150e21",
+  "runs": [
+    {
+      "run_id": "7896709c-0f2d-46a6-a769-85766486e9fc",
+      "started_at": "2026-12-02T10:57:43.520596+00:00",
+      "finished_at": "2026-12-02T10:57:43.543042+00:00",
+      "status": "SUCCESS",
+      "recovery_of": null,
+      "inserted": 1,
+      "updated": 0,
+      "skipped": 0,
+      "error": null
+    },
+    {
+      "run_id": "c1c9f58c-f2c3-407a-9163-938acb0825d3",
+      "started_at": "2026-12-02T10:57:43.550712+00:00",
+      "finished_at": "2026-12-02T10:57:43.555945+00:00",
+      "status": "SUCCESS",
+      "recovery_of": null,
+      "inserted": 0,
+      "updated": 0,
+      "skipped": 1,
+      "error": null
+    },
+    {
+      "run_id": "10c717f0-7507-41ab-94db-fc4b730b3969",
+      "started_at": "2026-12-02T10:57:43.559864+00:00",
+      "finished_at": "2026-12-02T10:57:43.578693+00:00",
+      "status": "FAILED",
+      "recovery_of": null,
+      "inserted": 0,
+      "updated": 0,
+      "skipped": 0,
+      "error": "INJECTED_AFTER_WRITE"
+    },
+    {
+      "run_id": "163874ca-b6c1-46d0-a708-48fc42150e21",
+      "started_at": "2026-12-02T10:57:43.591108+00:00",
+      "finished_at": "2026-12-02T10:57:43.600018+00:00",
+      "status": "SUCCESS",
+      "recovery_of": "10c717f0-7507-41ab-94db-fc4b730b3969",
+      "inserted": 1,
+      "updated": 1,
+      "skipped": 0,
+      "error": null
+    }
+  ],
+  "final": [
+    {
+      "status": "PAID",
+      "rows": 1,
+      "amount_cents": 1002
+    },
+    {
+      "status": "UNKNOWN",
+      "rows": 1,
+      "amount_cents": 203
+    }
+  ],
+  "outbox": [
+    {
+      "run_id": "10c717f0-7507-41ab-94db-fc4b730b3969",
+      "state": "PENDING"
+    }
+  ]
+}

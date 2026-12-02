@@ -1,3 +1,7 @@
+## Incremental ledger reference lab (2026-12-02)
+
+Separate synthetic stable-ID/revision ledger: fixed-point money, persistent audit, transactional rollback and linked recovery, outbox retry with loopback HTTP test. 14 local tests passed (8 original + 6 new). Existing Excel full refresh remains unchanged. [Evidence and limits](docs/evidence/LEDGER_RELIABILITY_20261202.md). Run python scripts/run_ledger_demo.py.
+
 ## Public evidence and reproducibility boundary (reviewed 2026-09-18)
 
 The committed data-quality snapshot contains **268 payment rows**. It records **97 missing post dates** and **35 missing payment statuses**; these are retained as visible quality findings rather than silently removed.

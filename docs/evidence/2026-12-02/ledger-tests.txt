@@ -1,0 +1,16 @@
+test_bad_money_and_revision_conflict (test_payment_ledger.LedgerTests.test_bad_money_and_revision_conflict) ... ok
+test_incremental_replay_and_fixed_point (test_payment_ledger.LedgerTests.test_incremental_replay_and_fixed_point) ... ok
+test_missing_source (test_payment_ledger.LedgerTests.test_missing_source) ... ok
+test_outbox_retry_and_http_delivery (test_payment_ledger.LedgerTests.test_outbox_retry_and_http_delivery) ... ok
+test_rollback_and_linked_recovery (test_payment_ledger.LedgerTests.test_rollback_and_linked_recovery) ... ok
+test_schema_and_duplicate_key (test_payment_ledger.LedgerTests.test_schema_and_duplicate_key) ... ok
+test_duplicate_quarantine (test_synthetic_pipeline.SyntheticPipelineTests.test_duplicate_quarantine) ... ok
+test_expected_contract (test_synthetic_pipeline.SyntheticPipelineTests.test_expected_contract) ... ok
+test_financial_reconciliation (test_synthetic_pipeline.SyntheticPipelineTests.test_financial_reconciliation) ... ok
+test_invalid_staging_blocks_validation (test_synthetic_pipeline.SyntheticPipelineTests.test_invalid_staging_blocks_validation) ... ok
+test_missing_fields_remain_visible (test_synthetic_pipeline.SyntheticPipelineTests.test_missing_fields_remain_visible) ... ok
+test_missing_source_and_recovery (test_synthetic_pipeline.SyntheticPipelineTests.test_missing_source_and_recovery) ... ok
+test_public_export_masks_names (test_synthetic_pipeline.SyntheticPipelineTests.test_public_export_masks_names) ... ok
+test_source_row_reconciliation (test_synthetic_pipeline.SyntheticPipelineTests.test_source_row_reconciliation) ... ok
+Ran 14 tests in 8.085s
+OK
