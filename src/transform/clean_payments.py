@@ -49,7 +49,10 @@ valid_mask = (
     & (payments["budget"] > 0)
 )
 clean_payments = payments[valid_mask].copy()
-clean_payments = clean_payments.drop_duplicates()
+duplicate_mask = clean_payments.duplicated(keep='first')
+duplicate_payments = clean_payments[duplicate_mask].copy()
+duplicate_payments['rejection_reason'] = 'EXACT_DUPLICATE'
+clean_payments = clean_payments[~duplicate_mask].copy()
 clean_payments["expense_type"] = "influencer_fee"
 shipping_mask = clean_payments["influencer_name"].str.contains(
     r"ส่ง\s*ของ|ค่า\s*ส่ง",
@@ -81,6 +84,8 @@ clean_payments.loc[
     "expense_type"
 ] = "operations"
 rejected_payments = payments[~valid_mask].copy()
+rejected_payments['rejection_reason'] = 'INVALID_NAME_OR_BUDGET'
+rejected_payments = pd.concat([rejected_payments, duplicate_payments], ignore_index=True)
 clean_payments["post_date"] = (
     clean_payments["post_date"]
     .dt.strftime("%Y-%m-%d")

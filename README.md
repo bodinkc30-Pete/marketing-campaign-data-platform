@@ -2,7 +2,13 @@
 
 The committed data-quality snapshot contains **268 payment rows**. It records **97 missing post dates** and **35 missing payment statuses**; these are retained as visible quality findings rather than silently removed.
 
-The repository is portfolio-safe and does not currently publish a hosted GitHub Actions workflow or automated regression suite. A fresh clone excludes private source data and the generated SQLite database; a full rerun therefore requires local input files. The committed masked/aggregated outputs are evidence snapshots, not a claim of live production execution. A synthetic fixture, automated tests, and CI workflow are appropriate future extensions.
+The historical masked/aggregated outputs are evidence snapshots, not a claim of live production execution. As of 2026-12-02 a reproducible synthetic lab, regression suite and GitHub Actions workflow are included. Private-workbook mode still requires local input files.
+
+**Verified synthetic demo:** six input rows = three clean + three rejected, 1,750 THB reconciled, eight local tests passed. Exact duplicate records now have an explicit rejection reason. Missing-source recovery verified by output SHA-256 and rerun. This is full refresh, not incremental loading.
+
+[Evidence register and limitations](docs/evidence/EVIDENCE_REVIEW_20261202.md) | [Actual log-view capture](docs/evidence/2026-12-02/synthetic-reconciliation-recovery-log-view.png) | [Verification JSON](docs/evidence/2026-12-02/verification.json) | [CI workflow](.github/workflows/ci.yml).
+
+Run from the repository root after installing requirements: python scripts/run_synthetic_demo.py; python -m unittest discover -s tests -v. The demo runs in a temporary copy and never uses the private workbook.
 
 # Marketing Campaign Data Platform
 
@@ -141,7 +147,6 @@ marketing-campaign-data-platform/
 │       └── validate_payments.py
 ├── tests/
 ├── .gitignore
-├── image.png
 ├── README.md
 ├── requirements.txt
 └── run_pipeline.py

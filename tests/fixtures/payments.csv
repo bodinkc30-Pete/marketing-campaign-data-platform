@@ -1,0 +1,7 @@
+influencer_name,budget,post_date,payment_round,payment_status
+Synthetic Alpha,1000,2026-01-01,R1,PAID
+Synthetic Beta,500,2026-01-02,R1,UNPAID
+Synthetic Gamma,250,,R2,
+Synthetic Alpha,1000,2026-01-01,R1,PAID
+Synthetic Negative,-10,2026-01-03,R2,UNPAID
+,100,2026-01-04,R2,UNPAID
