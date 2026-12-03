@@ -693,3 +693,9 @@ Focused on building reliable, traceable, privacy-aware, and portfolio-safe data 
 ![Actual GitHub Actions screenshot](docs/evidence/audit-20261204/ci-direct.png)
 
 The linked register distinguishes native UI screenshots, log-view captures, simulations and unverified production controls.
+
+## Fresh native SQL evidence — 4 December 2026
+
+Fresh isolated payment ledger exercise. After controlled INJECTED_AFTER_WRITE failure, rollback snapshot retained one row and 1001 integer minor units. Linked recovery inserted one and updated one, producing two rows totaling 1205. The same original payment revision was skipped on replay. The selected SQL client screenshots show the actual database snapshot and recovery. This is the incremental reference ledger, not the original full-refresh pipeline or real financial settlement.
+
+[Native SQL captures, reproducibility, machine-readable results and boundaries](docs/evidence/native-sql-20261204/EVIDENCE.md).
