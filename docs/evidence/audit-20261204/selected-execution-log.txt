@@ -1,0 +1,36 @@
+2026-12-02T11:01:38.7421611Z test_incremental_replay_and_fixed_point (test_payment_ledger.LedgerTests.test_incremental_replay_and_fixed_point) ... ok
+2026-12-02T11:01:39.3104014Z test_rollback_and_linked_recovery (test_payment_ledger.LedgerTests.test_rollback_and_linked_recovery) ... ok
+2026-12-02T11:01:39.3191314Z test_schema_and_duplicate_key (test_payment_ledger.LedgerTests.test_schema_and_duplicate_key) ... ok
+2026-12-02T11:01:40.7126961Z test_duplicate_quarantine (test_synthetic_pipeline.SyntheticPipelineTests.test_duplicate_quarantine) ... ok
+2026-12-02T11:01:40.7128967Z test_financial_reconciliation (test_synthetic_pipeline.SyntheticPipelineTests.test_financial_reconciliation) ... ok
+2026-12-02T11:01:42.5557318Z test_source_row_reconciliation (test_synthetic_pipeline.SyntheticPipelineTests.test_source_row_reconciliation) ... ok
+2026-12-02T11:01:42.5577546Z Ran 14 tests in 3.883s
+2026-12-02T11:01:45.5949081Z       "run_id": "1c3f56cb-f092-44de-9116-a6476e428ad5",
+2026-12-02T11:01:45.5949899Z       "status": "SUCCESS",
+2026-12-02T11:01:45.5950097Z       "recovery_of": null,
+2026-12-02T11:01:45.5950294Z       "inserted": 1,
+2026-12-02T11:01:45.5950485Z       "updated": 0,
+2026-12-02T11:01:45.5950669Z       "skipped": 0,
+2026-12-02T11:01:45.5950840Z       "error": null
+2026-12-02T11:01:45.5951369Z       "run_id": "9a8d0a28-83b0-478c-a716-2c043a24ff7a",
+2026-12-02T11:01:45.5952141Z       "status": "SUCCESS",
+2026-12-02T11:01:45.5952346Z       "recovery_of": null,
+2026-12-02T11:01:45.5952534Z       "inserted": 0,
+2026-12-02T11:01:45.5952801Z       "updated": 0,
+2026-12-02T11:01:45.5953011Z       "skipped": 1,
+2026-12-02T11:01:45.5953184Z       "error": null
+2026-12-02T11:01:45.5953730Z       "run_id": "0d6cfeb2-4ff9-42db-b92e-b0abce1e6110",
+2026-12-02T11:01:45.5954517Z       "status": "FAILED",
+2026-12-02T11:01:45.5954720Z       "recovery_of": null,
+2026-12-02T11:01:45.5954909Z       "inserted": 0,
+2026-12-02T11:01:45.5955082Z       "updated": 0,
+2026-12-02T11:01:45.5955251Z       "skipped": 0,
+2026-12-02T11:01:45.5955437Z       "error": "INJECTED_AFTER_WRITE"
+2026-12-02T11:01:45.5956030Z       "run_id": "567d551a-1570-40d1-bb09-6e8b092adf2b",
+2026-12-02T11:01:45.5957029Z       "status": "SUCCESS",
+2026-12-02T11:01:45.5957271Z       "recovery_of": "0d6cfeb2-4ff9-42db-b92e-b0abce1e6110",
+2026-12-02T11:01:45.5957533Z       "inserted": 1,
+2026-12-02T11:01:45.5957715Z       "updated": 1,
+2026-12-02T11:01:45.5957886Z       "skipped": 0,
+2026-12-02T11:01:45.5958057Z       "error": null
+2026-12-02T11:01:45.5961429Z       "run_id": "0d6cfeb2-4ff9-42db-b92e-b0abce1e6110",

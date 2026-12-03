@@ -683,3 +683,13 @@ The `.gitignore` configuration prevents real influencer names, the local SQLite 
 Data Engineering Portfolio Project
 
 Focused on building reliable, traceable, privacy-aware, and portfolio-safe data pipelines using Python, Pandas, SQL, and SQLite.
+
+## Evidence audit — 4 December 2026
+
+14 synthetic tests passed. The separate ledger logs include an injected-after-write failure and a subsequent successful run linked to that failure by recovery_of. The earlier original full-refresh pipeline remains distinct.
+
+[Evidence register, execution scope and remaining gaps](docs/evidence/audit-20261204/EVIDENCE.md) | [Original CI run](https://github.com/bodinkc30-Pete/marketing-campaign-data-platform/actions/runs/46867041290) | [Selected execution log](docs/evidence/audit-20261204/selected-execution-log.txt)
+
+![Actual GitHub Actions screenshot](docs/evidence/audit-20261204/ci-direct.png)
+
+The linked register distinguishes native UI screenshots, log-view captures, simulations and unverified production controls.
