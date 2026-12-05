@@ -12,16 +12,9 @@ print(f"Missing budgets: {payments['budget'].isna().sum()}")
 print(f"Invalid budgets: {(payments['budget'] <= 0).sum()}")
 print(f"Missing post dates: {payments['post_date'].isna().sum()}")
 
-allowed_expense_types = {
-    "influencer_fee",
-    "shipping",
-    "operations",
-    "packaging"
-}
+allowed_expense_types = {"influencer_fee", "shipping", "operations", "packaging"}
 
-invalid_expense_types = payments[
-    ~payments["expense_type"].isin(allowed_expense_types)
-]
+invalid_expense_types = payments[~payments["expense_type"].isin(allowed_expense_types)]
 
 print(f"Invalid expense types: {len(invalid_expense_types)}")
 
@@ -34,8 +27,6 @@ quality_errors = (
 )
 
 if quality_errors > 0:
-    raise ValueError(
-        f"Data quality validation failed: {quality_errors} errors"
-    )
+    raise ValueError(f"Data quality validation failed: {quality_errors} errors")
 
 print("Data quality validation passed.")

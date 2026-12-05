@@ -699,3 +699,7 @@ The linked register distinguishes native UI screenshots, log-view captures, simu
 Fresh isolated payment ledger exercise. After controlled INJECTED_AFTER_WRITE failure, rollback snapshot retained one row and 1001 integer minor units. Linked recovery inserted one and updated one, producing two rows totaling 1205. The same original payment revision was skipped on replay. The selected SQL client screenshots show the actual database snapshot and recovery. This is the incremental reference ledger, not the original full-refresh pipeline or real financial settlement.
 
 [Native SQL captures, reproducibility, machine-readable results and boundaries](docs/evidence/native-sql-20261204/EVIDENCE.md).
+
+## Engineering upgrade (2026-12-05)
+
+[Actual before/after evidence and financial contract tests](docs/evidence/engineering-upgrade-20261205/EVIDENCE.md). uv lock, Ruff lint/format, 24 pytest tests including 10 financial contracts. Original full-refresh Excel ETL and separate incremental ledger preserved. Exact integer money guarantees apply to the ledger, not all Excel budgets. No engine migration or production certification.

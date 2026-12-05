@@ -2,7 +2,16 @@ import csv
 from pathlib import Path
 import tempfile
 import unittest
-from scripts.run_synthetic_demo import create_lab, execute, inspect, run, verify, output_hashes, INPUT
+from scripts.run_synthetic_demo import (
+    create_lab,
+    execute,
+    inspect,
+    run,
+    verify,
+    output_hashes,
+    INPUT,
+)
+
 
 class SyntheticPipelineTests(unittest.TestCase):
     @classmethod
@@ -14,7 +23,9 @@ class SyntheticPipelineTests(unittest.TestCase):
         cls.result = execute(cls.root, cls.n)
 
     def test_source_row_reconciliation(self):
-        self.assertEqual(self.result["source_rows"], self.result["clean_rows"] + self.result["rejected_rows"])
+        self.assertEqual(
+            self.result["source_rows"], self.result["clean_rows"] + self.result["rejected_rows"]
+        )
 
     def test_duplicate_quarantine(self):
         self.assertEqual(self.result["duplicate_rejections"], 1)
@@ -25,7 +36,9 @@ class SyntheticPipelineTests(unittest.TestCase):
         self.assertEqual(r["db_budget"], 1750)
         self.assertEqual(r["db_budget"], r["clean_budget"])
         self.assertEqual(r["db_budget"], r["report_budget"])
-        self.assertEqual((r["paid_budget"], r["unpaid_budget"], r["unspecified_budget"]), (1000,500,250))
+        self.assertEqual(
+            (r["paid_budget"], r["unpaid_budget"], r["unspecified_budget"]), (1000, 500, 250)
+        )
 
     def test_missing_fields_remain_visible(self):
         self.assertEqual(self.result["missing_post_dates"], 1)
@@ -69,6 +82,7 @@ class SyntheticPipelineTests(unittest.TestCase):
 
     def test_expected_contract(self):
         verify(self.result)
+
 
 if __name__ == "__main__":
     unittest.main()

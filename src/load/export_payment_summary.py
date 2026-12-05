@@ -19,16 +19,9 @@ ORDER BY total_budget DESC
 with sqlite3.connect(DATABASE_FILE) as connection:
     summary = pd.read_sql_query(query, connection)
 
-OUTPUT_FILE.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
+OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-summary.to_csv(
-    OUTPUT_FILE,
-    index=False,
-    encoding="utf-8-sig"
-)
+summary.to_csv(OUTPUT_FILE, index=False, encoding="utf-8-sig")
 
 print(f"Report saved: {OUTPUT_FILE}")
 print(summary.to_string(index=False))

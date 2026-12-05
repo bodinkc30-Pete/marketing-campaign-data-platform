@@ -5,17 +5,9 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-DATABASE_PATH = (
-    PROJECT_ROOT
-    / "database"
-    / "marketing_analytics.db"
-)
+DATABASE_PATH = PROJECT_ROOT / "database" / "marketing_analytics.db"
 
-OUTPUT_DIRECTORY = (
-    PROJECT_ROOT
-    / "reports"
-    / "portfolio_outputs"
-)
+OUTPUT_DIRECTORY = PROJECT_ROOT / "reports" / "portfolio_outputs"
 
 
 EXPORT_QUERIES = {
@@ -63,7 +55,6 @@ EXPORT_QUERIES = {
     influencer_alias
 LIMIT 20;
     """,
-
     "sample_payment_status_summary.csv": """
         SELECT
             COALESCE(
@@ -101,7 +92,6 @@ LIMIT 20;
             )
         ORDER BY total_budget DESC;
     """,
-
     "sample_expense_type_summary.csv": """
         SELECT
             expense_type,
@@ -127,7 +117,6 @@ LIMIT 20;
         GROUP BY expense_type
         ORDER BY total_budget DESC;
     """,
-
     "sample_payment_round_summary.csv": """
         SELECT
             COALESCE(
@@ -184,7 +173,6 @@ LIMIT 20;
             )
         ORDER BY payment_round;
     """,
-
     "sample_monthly_payment_summary.csv": """
         SELECT
             SUBSTR(
@@ -232,7 +220,6 @@ LIMIT 20;
             )
         ORDER BY post_month;
     """,
-
     "sample_data_quality_summary.csv": """
         SELECT
             COUNT(*) AS total_records,
@@ -309,29 +296,18 @@ LIMIT 20;
             - COUNT(DISTINCT payment_id)
                 AS duplicate_payment_id_records
         FROM payments;
-    """
+    """,
 }
 
 
-def export_query_to_csv(
-    connection: sqlite3.Connection,
-    output_file: Path,
-    query: str
-) -> int:
+def export_query_to_csv(connection: sqlite3.Connection, output_file: Path, query: str) -> int:
     cursor = connection.execute(query)
 
-    column_names = [
-        description[0]
-        for description in cursor.description
-    ]
+    column_names = [description[0] for description in cursor.description]
 
     rows = cursor.fetchall()
 
-    with output_file.open(
-        mode="w",
-        newline="",
-        encoding="utf-8-sig"
-    ) as csv_file:
+    with output_file.open(mode="w", newline="", encoding="utf-8-sig") as csv_file:
         writer = csv.writer(csv_file)
 
         writer.writerow(column_names)
@@ -342,70 +318,39 @@ def export_query_to_csv(
 
 def main() -> None:
     if not DATABASE_PATH.exists():
-        raise FileNotFoundError(
-            f"ไม่พบฐานข้อมูล: {DATABASE_PATH}"
-        )
+        raise FileNotFoundError(f"ไม่พบฐานข้อมูล: {DATABASE_PATH}")
 
-    OUTPUT_DIRECTORY.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
-    connection = sqlite3.connect(
-        DATABASE_PATH
-    )
+    connection = sqlite3.connect(DATABASE_PATH)
 
     try:
         total_exported_rows = 0
 
-        print(
-            f"[INFO] Database: "
-            f"{DATABASE_PATH}"
-        )
+        print(f"[INFO] Database: {DATABASE_PATH}")
 
-        print(
-            f"[INFO] Output directory: "
-            f"{OUTPUT_DIRECTORY}"
-        )
+        print(f"[INFO] Output directory: {OUTPUT_DIRECTORY}")
 
         print("-" * 70)
 
         for file_name, query in EXPORT_QUERIES.items():
-            output_file = (
-                OUTPUT_DIRECTORY
-                / file_name
-            )
+            output_file = OUTPUT_DIRECTORY / file_name
 
             exported_rows = export_query_to_csv(
-                connection=connection,
-                output_file=output_file,
-                query=query
+                connection=connection, output_file=output_file, query=query
             )
 
             total_exported_rows += exported_rows
 
-            print(
-                f"[SUCCESS] สร้าง "
-                f"{file_name}: "
-                f"{exported_rows} แถว"
-            )
+            print(f"[SUCCESS] สร้าง {file_name}: {exported_rows} แถว")
 
         print("-" * 70)
 
-        print(
-            "[SUCCESS] สร้าง Portfolio Outputs "
-            "ครบทุกไฟล์แล้ว"
-        )
+        print("[SUCCESS] สร้าง Portfolio Outputs ครบทุกไฟล์แล้ว")
 
-        print(
-            f"[INFO] จำนวนไฟล์: "
-            f"{len(EXPORT_QUERIES)}"
-        )
+        print(f"[INFO] จำนวนไฟล์: {len(EXPORT_QUERIES)}")
 
-        print(
-            f"[INFO] จำนวนแถวรวม: "
-            f"{total_exported_rows}"
-        )
+        print(f"[INFO] จำนวนแถวรวม: {total_exported_rows}")
 
     finally:
         connection.close()

@@ -1,0 +1,124 @@
+{
+  "baseline_commit": "212030162edf79983f6f4c2b03efb644b22f9dfb",
+  "versions": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "pandas": "3.1.2",
+    "openpyxl": "3.1.5",
+    "pypdf": "7.2.0",
+    "numpy": "2.5.5"
+  },
+  "runs": {
+    "unittest": {
+      "exit": 0,
+      "seconds": 12.446
+    },
+    "demo": {
+      "exit": 0,
+      "seconds": 9.304
+    },
+    "ledger": {
+      "exit": 0,
+      "seconds": 0.143
+    }
+  },
+  "demo": {
+    "mode": "SYNTHETIC_ONLY",
+    "baseline": {
+      "source_rows": 6,
+      "clean_rows": 3,
+      "rejected_rows": 3,
+      "duplicate_rejections": 1,
+      "invalid_rejections": 2,
+      "db_rows": 3,
+      "db_budget": 1750.0,
+      "clean_budget": 1750.0,
+      "report_budget": 1750.0,
+      "paid_budget": 1000.0,
+      "unpaid_budget": 500.0,
+      "unspecified_budget": 250.0,
+      "missing_post_dates": 1,
+      "missing_payment_status": 1,
+      "dq_missing_status": 1,
+      "masked_aliases": true
+    },
+    "missing_source_exit": 1,
+    "missing_source_error": "FileNotFoundError",
+    "last_good_outputs_unchanged": true,
+    "recovery_matches_baseline": true,
+    "load_strategy": "FULL_REFRESH_NOT_INCREMENTAL",
+    "status": "PASS"
+  },
+  "ledger": {
+    "mode": "SYNTHETIC_LEDGER",
+    "rollback_snapshot": [
+      1,
+      1001
+    ],
+    "failed_run": "3b6a5b0e-340e-4bde-b84e-6d702a7b8702",
+    "recovery_run": "2759c0d7-070e-4bfc-8da0-43303a16c241",
+    "runs": [
+      {
+        "run_id": "e16b343a-dda2-4c87-82f0-fb1c87624f99",
+        "started_at": "2026-12-05T03:24:05.565184+00:00",
+        "finished_at": "2026-12-05T03:24:05.569329+00:00",
+        "status": "SUCCESS",
+        "recovery_of": null,
+        "inserted": 1,
+        "updated": 0,
+        "skipped": 0,
+        "error": null
+      },
+      {
+        "run_id": "8a70a04f-c9b1-4c9a-ac90-912701ebc32c",
+        "started_at": "2026-12-05T03:24:05.573526+00:00",
+        "finished_at": "2026-12-05T03:24:05.573526+00:00",
+        "status": "SUCCESS",
+        "recovery_of": null,
+        "inserted": 0,
+        "updated": 0,
+        "skipped": 1,
+        "error": null
+      },
+      {
+        "run_id": "3b6a5b0e-340e-4bde-b84e-6d702a7b8702",
+        "started_at": "2026-12-05T03:24:05.573526+00:00",
+        "finished_at": "2026-12-05T03:24:05.573526+00:00",
+        "status": "FAILED",
+        "recovery_of": null,
+        "inserted": 0,
+        "updated": 0,
+        "skipped": 0,
+        "error": "INJECTED_AFTER_WRITE"
+      },
+      {
+        "run_id": "2759c0d7-070e-4bfc-8da0-43303a16c241",
+        "started_at": "2026-12-05T03:24:05.590128+00:00",
+        "finished_at": "2026-12-05T03:24:05.593135+00:00",
+        "status": "SUCCESS",
+        "recovery_of": "3b6a5b0e-340e-4bde-b84e-6d702a7b8702",
+        "inserted": 1,
+        "updated": 1,
+        "skipped": 0,
+        "error": null
+      }
+    ],
+    "final": [
+      {
+        "status": "PAID",
+        "rows": 1,
+        "amount_cents": 1002
+      },
+      {
+        "status": "UNKNOWN",
+        "rows": 1,
+        "amount_cents": 203
+      }
+    ],
+    "outbox": [
+      {
+        "run_id": "3b6a5b0e-340e-4bde-b84e-6d702a7b8702",
+        "state": "PENDING"
+      }
+    ]
+  }
+}
