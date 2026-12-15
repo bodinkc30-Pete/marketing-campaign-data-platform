@@ -1,7 +1,7 @@
 name: Synthetic payment pipeline CI
 on:
   push:
-    branches: [main, upgrade/p04-engineering-standard]
+    branches: [main, upgrade/p04-engineering-standard, upgrade/neo-reusable-qa-integration]
   pull_request:
     branches: [main]
 permissions:
@@ -35,3 +35,14 @@ jobs:
       - run: uv run --locked pytest -q
       - run: uv run --locked python scripts/run_synthetic_demo.py
       - run: uv run --locked python scripts/run_ledger_demo.py
+
+  neo-qa:
+    needs: ["synthetic-regression", "locked-engineering"]
+    if: always()
+    permissions:
+      contents: read
+    uses: bodinkc30-Pete/data-engineering-portfolio/.github/workflows/neo-qa-reusable.yml@b2e22066be52edfd3610a0cce9703a9dfca82e26
+    with:
+      gate_sha: b2e22066be52edfd3610a0cce9703a9dfca82e26
+      required_jobs: '["synthetic-regression","locked-engineering"]'
+      observed_jobs: ${{ format('{{"synthetic-regression":"{0}","locked-engineering":"{1}"}}', needs['synthetic-regression'].result, needs['locked-engineering'].result) }}
